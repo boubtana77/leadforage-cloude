@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LeadForge AI — Lead Generation Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset & Base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+:root{
+  --bg:#07080c;--bg2:#0c0e15;--bg3:#111420;--bg4:#181c28;--bg5:#1f2436;
+  --border:#ffffff0d;--border2:#ffffff18;--border3:#ffffff28;--border4:#ffffff40;
+  --text:#e8ecf8;--text2:#8892b0;--text3:#4a5370;--text4:#2e3450;
+  --accent:#4f7fff;--accent2:#6b93ff;--accent3:#3366ee;--accent-glow:#4f7fff30;
+  --green:#10d080;--green2:#0aaa65;--green-bg:#10d08012;
+  --amber:#f59e0b;--amber-bg:#f59e0b12;
+  --red:#f43f5e;--red-bg:#f43f5e12;
+  --purple:#a78bfa;--purple-bg:#a78bfa12;
+  --cyan:#06d6f0;--cyan-bg:#06d6f012;
+  --font-serif:'Instrument Serif',serif;
+  --font-sans:'Geist',sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --r:8px;--r2:12px;--r3:18px;--r4:24px;
+  --sidebar:230px;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow:hidden;height:100vh;display:flex}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px}
+
+/* ── Sidebar ── */
+#sidebar{
+  width:var(--sidebar);min-width:var(--sidebar);
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  height:100vh;overflow:hidden;
+  position:relative;z-index:10;
+}
+.logo{
+  padding:20px 18px 16px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 0 16px var(--accent-glow);
+}
+.logo-mark svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+.logo-name{font-family:var(--font-sans);font-size:15px;font-weight:600;letter-spacing:-.3px}
+.logo-name em{font-style:normal;color:var(--accent2)}
+
+.nav{flex:1;padding:10px 8px;overflow-y:auto}
+.nav-label{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 5px}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:var(--r);
+  cursor:pointer;color:var(--text3);font-size:13px;font-weight:400;
+  transition:all .12s;user-select:none;margin-bottom:1px;
+  position:relative;
+}
+.nav-item:hover{background:var(--bg3);color:var(--text2)}
+.nav-item.active{background:var(--bg4);color:var(--text);border:1px solid var(--border2)}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:2px;height:16px;background:var(--accent);border-radius:0 2px 2px 0;
+}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.6}
+.nav-item.active svg{opacity:1}
+.nav-badge{
+  margin-left:auto;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center;
+}
+.nav-badge.green{background:var(--green2)}
+
+.sidebar-bottom{
+  padding:12px 8px;border-top:1px solid var(--border);
+}
+.credits-widget{
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:12px 14px;cursor:pointer;
+}
+.cw-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.cw-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.cw-upgrade{font-size:10px;color:var(--accent2);font-weight:500}
+.cw-val{font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--text);line-height:1;margin-bottom:2px}
+.cw-plan{font-size:10px;color:var(--text3);margin-bottom:8px}
+.cw-bar{height:3px;background:var(--bg5);border-radius:3px;overflow:hidden}
+.cw-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent2));border-radius:3px;transition:width .5s}
+.user-row{
+  display:flex;align-items:center;gap:9px;padding:9px 6px;
+  border-radius:var(--r);cursor:pointer;margin-bottom:6px;
+}
+.user-row:hover{background:var(--bg3)}
+.avatar{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent3),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;color:#fff;flex-shrink:0;
+}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-plan{font-size:10px;color:var(--text3)}
+
+/* ── Main ── */
+#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;min-width:0}
+
+/* ── Topbar ── */
+.topbar{
+  height:52px;background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:12px;
+  flex-shrink:0;
+}
+.topbar-title{font-size:15px;font-weight:600;flex:1;letter-spacing:-.2px}
+.topbar-sub{font-size:12px;color:var(--text3);font-weight:400;margin-left:6px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:var(--r);border:none;
+  cursor:pointer;font-size:12px;font-weight:500;font-family:var(--font-sans);
+  transition:all .12s;user-select:none;white-space:nowrap;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--accent-glow)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg3);color:var(--text);border-color:var(--border3)}
+.btn-danger{background:var(--red-bg);color:var(--red);border:1px solid #f43f5e22}
+.btn svg{width:13px;height:13px}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.notif-btn{
+  width:32px;height:32px;border-radius:var(--r);
+  background:transparent;border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--text3);position:relative;
+}
+.notif-btn:hover{background:var(--bg3);color:var(--text2)}
+.notif-dot{
+  position:absolute;top:6px;right:6px;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+  border:1.5px solid var(--bg2);
+}
+
+/* ── Content ── */
+#content{flex:1;overflow-y:auto;overflow-x:hidden}
+.page{display:none;padding:24px;min-height:100%}
+.page.active{display:block}
+
+/* ── Cards ── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px}
+.card-sm{padding:14px 16px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px}
+.card-title svg{width:14px;height:14px;color:var(--text3)}
+.card-action{font-size:11px;color:var(--accent2);cursor:pointer;font-weight:500}
+.card-action:hover{color:var(--text)}
+
+/* ── Stats ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border3),transparent)}
+.stat-label{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500;letter-spacing:.03em}
+.stat-val{font-family:var(--font-mono);font-size:26px;font-weight:500;line-height:1;margin-bottom:4px;letter-spacing:-.5px}
+.stat-trend{font-size:11px;display:flex;align-items:center;gap:4px}
+.trend-up{color:var(--green)}
+.trend-dn{color:var(--red)}
+.trend-neu{color:var(--text3)}
+.stat-accent{color:var(--accent2)}
+.stat-green{color:var(--green)}
+.stat-amber{color:var(--amber)}
+.stat-purple{color:var(--purple)}
+
+/* ── Grid layouts ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-62{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.grid-26{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}
+
+/* ── Bars ── */
+.mini-bars{display:flex;align-items:flex-end;gap:4px;height:56px}
+.mini-bar{flex:1;border-radius:3px 3px 0 0;background:var(--bg4);min-height:4px;transition:.3s}
+.mini-bar.hi{background:var(--accent)}
+.mini-bar.md{background:#2a3866}
+.mini-bar.peak{background:linear-gradient(180deg,var(--accent2),var(--accent3))}
+
+/* ── Progress ── */
+.prog{height:3px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width .6s}
+.prog-blue{background:linear-gradient(90deg,var(--accent3),var(--accent2))}
+.prog-green{background:linear-gradient(90deg,var(--green2),var(--green))}
+.prog-amber{background:var(--amber)}
+.prog-purple{background:var(--purple)}
+
+/* ── Table ── */
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse}
+.tbl th{
+  text-align:left;font-size:10px;font-weight:600;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.07em;
+  padding:0 14px 10px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--bg3)}
+.tbl-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border3);background:transparent;cursor:pointer;appearance:none;flex-shrink:0;transition:.1s}
+.tbl-check:checked{background:var(--accent);border-color:var(--accent)}
+
+/* ── Badges & Pills ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid #10d08025}
+.badge-amber{background:var(--amber-bg);color:var(--amber);border:1px solid #f59e0b25}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid #f43f5e25}
+.badge-blue{background:var(--accent-glow);color:var(--accent2);border:1px solid #4f7fff25}
+.badge-purple{background:var(--purple-bg);color:var(--purple);border:1px solid #a78bfa25}
+.badge-gray{background:var(--bg4);color:var(--text3);border:1px solid var(--border2)}
+.badge-cyan{background:var(--cyan-bg);color:var(--cyan);border:1px solid #06d6f025}
+.score-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;flex-shrink:0}
+
+/* ── Form controls ── */
+.form-row{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px;align-items:end}
+.form-grp{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.form-input,.form-select{
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r);padding:9px 12px;
+  color:var(--text);font-size:12px;font-family:var(--font-sans);
+  width:100%;outline:none;transition:.12s;
+}
+.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.form-select option{background:var(--bg3)}
+.form-input::placeholder{color:var(--text3)}
+
+/* ── Chip filters ── */
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  padding:4px 12px;border-radius:20px;
+  border:1px solid var(--border2);background:transparent;
+  color:var(--text3);font-size:11px;cursor:pointer;transition:.12s;font-family:var(--font-sans);
+}
+.chip:hover{border-color:var(--border3);color:var(--text2)}
+.chip.on{background:var(--accent-glow);border-color:var(--accent);color:var(--accent2)}
+
+/* ── Lead table cells ── */
+.lead-biz{display:flex;align-items:center;gap:9px}
+.lead-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;background:var(--bg4)}
+.lead-name{font-size:12px;font-weight:500;color:var(--text)}
+.lead-addr{font-size:10px;color:var(--text3);margin-top:1px}
+
+/* ── Campaign cards ── */
+.camp-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r2);padding:16px 18px;
+  display:flex;align-items:center;gap:16px;
+  cursor:pointer;transition:all .12s;margin-bottom:10px;
+}
+.camp-card:hover{border-color:var(--border2);background:var(--bg3)}
+.camp-icon{width:38px;height:38px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.camp-info{flex:1;min-width:0}
+.camp-name{font-size:13px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camp-meta{font-size:11px;color:var(--text3)}
+.camp-stats{display:flex;gap:16px;text-align:right;flex-shrink:0}
+.cs-val{font-family:var(--font-mono);font-size:15px;font-weight:500;line-height:1;text-align:center}
+.cs-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;text-align:center}
+
+/* ── Inbox split ── */
+.inbox-wrap{display:grid;grid-template-columns:280px 1fr;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;height:calc(100vh - 140px)}
+.inbox-list{border-right:1px solid var(--border);overflow-y:auto}
+.inbox-search{padding:12px;border-bottom:1px solid var(--border)}
+.inbox-search input{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:7px 12px;color:var(--text);font-size:12px;font-family:var(--font-sans);width:100%;outline:none}
+.inbox-item{padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:.1s;position:relative}
+.inbox-item:hover{background:var(--bg3)}
+.inbox-item.active{background:var(--bg4)}
+.inbox-from{font-size:12px;font-weight:500;color:var(--text);display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.inbox-biz{font-size:10px;color:var(--accent2);margin-bottom:3px}
+.inbox-prev{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-time{font-size:10px;color:var(--text3)}
+.unread-pill{width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.inbox-detail{display:flex;flex-direction:column;overflow:hidden}
+.inbox-detail-top{padding:18px 22px;border-bottom:1px solid var(--border);flex-shrink:0}
+.inbox-detail-from{font-size:15px;font-weight:600;margin-bottom:4px}
+.inbox-detail-meta{font-size:11px;color:var(--text3);display:flex;gap:14px}
+.inbox-body{flex:1;overflow-y:auto;padding:20px 22px}
+.email-bubble{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px;font-size:13px;line-height:1.7;color:var(--text2);white-space:pre-wrap;margin-bottom:16px}
+.inbox-reply-area{padding:14px 16px;border-top:1px solid var(--border);flex-shrink:0}
+.reply-ta{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:12px;color:var(--text);font-size:12px;font-family:var(--font-sans);width:100%;min-height:80px;resize:none;outline:none;line-height:1.6}
+.reply-ta:focus{border-color:var(--accent)}
+.reply-actions{display:flex;gap:8px;margin-top:8px}
+
+/* ── AI Compose ── */
+.compose-wrap{display:grid;grid-template-columns:340px 1fr;gap:16px;height:calc(100vh - 140px)}
+.compose-panel{display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.compose-preview{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column}
+.compose-preview-top{padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
+.email-field-row{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.email-field-row:last-child{border-bottom:none}
+.efl{color:var(--text3);width:28px;flex-shrink:0;padding-top:1px}
+.compose-body{flex:1;overflow-y:auto;padding:18px}
+.compose-body-text{font-size:13px;line-height:1.8;color:var(--text2);white-space:pre-wrap;font-family:var(--font-sans)}
+.cursor-blink{display:inline-block;width:2px;height:14px;background:var(--accent);animation:blink .8s steps(1) infinite;vertical-align:middle;margin-left:2px;border-radius:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.compose-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;flex-shrink:0}
+.tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tone-opt{padding:8px;border-radius:var(--r);border:1px solid var(--border2);cursor:pointer;text-align:center;transition:.12s}
+.tone-opt:hover{border-color:var(--border3)}
+.tone-opt.sel{border-color:var(--accent);background:var(--accent-glow)}
+.tone-emoji{font-size:16px;margin-bottom:3px}
+.tone-lbl{font-size:10px;color:var(--text2)}
+
+/* ── Analytics ── */
+.funnel-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.funnel-row:last-child{border-bottom:none}
+.fl{width:90px;font-size:12px;color:var(--text2);flex-shrink:0}
+.fb{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.fb-fill{height:100%;border-radius:3px}
+.fp{width:38px;text-align:right;font-size:11px;font-weight:500;font-family:var(--font-mono)}
+.heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.heat-cell{aspect-ratio:1;border-radius:3px;background:var(--bg4)}
+.heat-cell.l1{background:#1a2a5e}
+.heat-cell.l2{background:#2a40a0}
+.heat-cell.l3{background:#3355cc}
+.heat-cell.l4{background:var(--accent)}
+
+/* ── Settings ── */
+.settings-wrap{display:grid;grid-template-columns:180px 1fr;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.settings-nav{border-right:1px solid var(--border);padding:10px}
+.sn-item{padding:8px 12px;border-radius:var(--r);cursor:pointer;font-size:12px;color:var(--text3);transition:.1s;margin-bottom:2px}
+.sn-item:hover{background:var(--bg3);color:var(--text2)}
+.sn-item.active{background:var(--bg4);color:var(--text)}
+.settings-content{padding:22px}
+.ss-title{font-size:13px;font-weight:600;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.tl{font-size:13px}
+.td-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.toggle{width:36px;height:20px;background:var(--bg4);border-radius:10px;position:relative;cursor:pointer;border:1px solid var(--border2);transition:.2s;flex-shrink:0}
+.toggle.on{background:var(--accent);border-color:var(--accent)}
+.toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.toggle.on::after{left:18px}
+.inbox-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);font-size:11px;margin:3px}
+.inbox-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+/* ── Toast ── */
+#toast{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:12px 16px;
+  font-size:12px;color:var(--text);
+  box-shadow:0 8px 32px #00000060;
+  transform:translateY(60px);opacity:0;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  z-index:999;max-width:300px;pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+#toast-title{font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:7px}
+#toast-body{font-size:11px;color:var(--text3);line-height:1.4}
+
+/* ── Loading state ── */
+.skeleton{background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:4px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── Search hero ── */
+.search-hero{
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%);
+  border:1px solid var(--border2);border-radius:var(--r3);
+  padding:28px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.search-hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);
+}
+.sh-title{font-family:var(--font-serif);font-size:22px;margin-bottom:5px;font-style:italic}
+.sh-title em{font-style:normal;color:var(--accent2)}
+.sh-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+
+/* ── World coverage ── */
+.world-dot{position:absolute;width:5px;height:5px;border-radius:50%;pointer-events:none}
+.world-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:inherit;opacity:.2;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:.2}50%{transform:scale(2);opacity:0}}
+
+/* ── Activity ── */
+.activity-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.act-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.act-text{font-size:12px;color:var(--text2);line-height:1.4}
+.act-text b{color:var(--text);font-weight:500}
+.act-time{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ── Sequence builder ── */
+.seq-step{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-bottom:6px}
+.seq-num{width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex-shrink:0}
+.seq-info{flex:1}
+.seq-title{font-size:12px;font-weight:500}
+.seq-delay{font-size:10px;color:var(--text3)}
+
+/* ── Plan cards ── */
+.plan-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:18px;cursor:pointer;transition:.12s;position:relative}
+.plan-card:hover{border-color:var(--border3)}
+.plan-card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-glow)}
+.plan-badge{position:absolute;top:-1px;right:16px;background:var(--accent);color:#fff;font-size:9px;font-weight:600;padding:3px 10px;border-radius:0 0 6px 6px;letter-spacing:.06em;text-transform:uppercase}
+.plan-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.plan-price{font-family:var(--font-mono);font-size:24px;font-weight:500;color:var(--accent2);margin-bottom:10px}
+.plan-price small{font-size:12px;color:var(--text3);font-family:var(--font-sans)}
+.plan-feature{font-size:11px;color:var(--text2);padding:3px 0;display:flex;align-items:center;gap:6px}
+.plan-feature svg{width:11px;height:11px;color:var(--green);flex-shrink:0}
+
+/* ── Dropdown ── */
+.dd-wrap{position:relative;display:inline-block}
+.dd-menu{position:absolute;right:0;top:calc(100%+4px);background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:4px;min-width:160px;z-index:50;box-shadow:0 8px 24px #00000050;display:none}
+.dd-wrap:focus-within .dd-menu,.dd-menu:focus-within{display:block}
+.dd-item{padding:7px 12px;font-size:12px;color:var(--text2);border-radius:var(--r);cursor:pointer}
+.dd-item:hover{background:var(--bg4);color:var(--text)}
+
+/* ── Toolbar ── */
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.search-wrap{position:relative;flex:1;max-width:260px}
+.search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:12px;height:12px;color:var(--text3);pointer-events:none}
+.search-wrap input{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:7px 10px 7px 28px;color:var(--text);font-size:12px;font-family:var(--font-sans);width:100%;outline:none}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap input::placeholder{color:var(--text3)}
+
+/* ── Scrollable table container ── */
+.tbl-container{overflow:hidden;border-radius:var(--r2);border:1px solid var(--border)}
+.result-count{font-size:11px;color:var(--text3);margin-bottom:10px}
+.result-count b{color:var(--text2)}
+
+/* ── Misc ── */
+.divider{height:1px;background:var(--border);margin:14px 0}
+.section-subtitle{font-size:11px;color:var(--text3);margin-bottom:14px;line-height:1.5}
+.empty-state{text-align:center;padding:40px;color:var(--text3)}
+.empty-state svg{width:32px;height:32px;margin-bottom:10px;opacity:.3}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="logo-name">Lead<em>Forge</em></div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-label">Platform</div>
+    <div class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" data-page="leads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Lead Search
+      <span class="nav-badge">AI</span>
+    </div>
+    <div class="nav-label">Outreach</div>
+    <div class="nav-item" data-page="campaigns">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+      Campaigns
+    </div>
+    <div class="nav-item" data-page="compose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      AI Compose
+    </div>
+    <div class="nav-item" data-page="inbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Inbox
+      <span class="nav-badge green">5</span>
+    </div>
+    <div class="nav-label">Intelligence</div>
+    <div class="nav-item" data-page="analytics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </div>
+    <div class="nav-item" data-page="credits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Credits & Plans
+    </div>
+    <div class="nav-item" data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-row">
+      <div class="avatar">JD</div>
+      <div class="user-info">
+        <div class="user-name">John Doe</div>
+        <div class="user-plan">Pro Plan</div>
+      </div>
+    </div>
+    <div class="credits-widget" onclick="navigate('credits')">
+      <div class="cw-top">
+        <span class="cw-label">AI Credits</span>
+        <span class="cw-upgrade">Upgrade</span>
+      </div>
+      <div class="cw-val" id="sw-credits">6,750</div>
+      <div class="cw-plan">of 10,000 · Pro Plan</div>
+      <div class="cw-bar"><div class="cw-fill" id="sw-fill" style="width:67.5%"></div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-title" id="tb-title">Dashboard <span class="topbar-sub">Overview</span></div>
+    <div class="topbar-actions">
+      <div class="notif-btn" onclick="toast('📬 Notifications','You have 3 unread replies waiting in your inbox.')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <button class="btn btn-primary" id="tb-cta" onclick="handleTopCTA()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span id="tb-cta-label">New Campaign</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ════════════════ DASHBOARD ════════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-label">Total Leads</div>
+          <div class="stat-val stat-accent">48,392</div>
+          <div class="stat-trend"><span class="trend-up">↑ 12.4%</span><span style="color:var(--text3)">vs last month</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Emails Sent</div>
+          <div class="stat-val stat-green">12,847</div>
+          <div class="stat-trend"><span class="trend-up">↑ 8.1%</span><span style="color:var(--text3)">this week</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Reply Rate</div>
+          <div class="stat-val stat-amber">18.3%</div>
+          <div class="stat-trend"><span class="trend-dn">↓ 1.2%</span><span style="color:var(--text3)">vs average</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-val stat-purple">$2,940</div>
+          <div class="stat-trend"><span class="trend-up">↑ 23.5%</span><span style="color:var(--text3)">month over month</span></div>
+        </div>
+      </div>
+
+      <div class="grid-62" style="margin-bottom:16px">
+        <!-- Email chart -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Email Performance — 7 Days
+            </div>
+            <span class="badge badge-green">Live</span>
+          </div>
+          <div class="mini-bars" id="dash-bars" style="margin-bottom:6px"></div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:16px;letter-spacing:.03em">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>TODAY</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div style="background:var(--bg3);border-radius:var(--r);padding:10px 12px;border:1px solid var(--border)">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Open Rate</div>
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--accent2)">42.1%</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--r);padding:10px 12px;border:1px solid var(--border)">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Click Rate</div>
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--green)">9.4%</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--r);padding:10px 12px;border:1px solid var(--border)">
+              <div style="font-size:10px;color:var(--text3);margin-bottom:3px">Bounce</div>
+              <div style="font-family:var(--font-mono);font-size:18px;font-weight:500;color:var(--red)">1.2%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity feed -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Live Activity
+            </div>
+            <span class="card-action">View all</span>
+          </div>
+          <div id="dash-activity"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Campaigns summary -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">Active Campaigns</div>
+            <span class="card-action" onclick="navigate('campaigns')">Manage →</span>
+          </div>
+          <div id="dash-camps"></div>
+        </div>
+
+        <!-- World map -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title">Global Lead Coverage</div>
+            <span class="badge badge-blue">148 countries</span>
+          </div>
+          <div style="background:var(--bg3);border-radius:var(--r);height:120px;position:relative;overflow:hidden;margin-bottom:12px;border:1px solid var(--border)">
+            <div id="world-dots" style="position:relative;width:100%;height:100%"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);pointer-events:none">🌍 Worldwide coverage active</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+            <div style="text-align:center;padding:7px;background:var(--bg3);border-radius:var(--r);border:1px solid var(--border)">
+              <div style="font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--accent2)">19.4k</div>
+              <div style="font-size:9px;color:var(--text3);margin-top:1px">Europe</div>
+            </div>
+            <div style="text-align:center;padding:7px;background:var(--bg3);border-radius:var(--r);border:1px solid var(--border)">
+              <div style="font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--green)">14.2k</div>
+              <div style="font-size:9px;color:var(--text3);margin-top:1px">Americas</div>
+            </div>
+            <div style="text-align:center;padding:7px;background:var(--bg3);border-radius:var(--r);border:1px solid var(--border)">
+              <div style="font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--amber)">8.1k</div>
+              <div style="font-size:9px;color:var(--text3);margin-top:1px">Asia-Pac</div>
+            </div>
+            <div style="text-align:center;padding:7px;background:var(--bg3);border-radius:var(--r);border:1px solid var(--border)">
+              <div style="font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--purple)">6.7k</div>
+              <div style="font-size:9px;color:var(--text3);margin-top:1px">MENA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ LEAD SEARCH ════════════════ -->
+    <div class="page" id="page-leads">
+      <div class="search-hero">
+        <div class="sh-title">AI <em>Lead Discovery</em> Engine</div>
+        <div class="sh-sub">Find businesses worldwide that need your services. Powered by real-time intelligence.</div>
+        <div class="form-row" id="search-form">
+          <div class="form-grp">
+            <label class="form-label">Country</label>
+            <select class="form-select" id="s-country">
+              <option value="FR">🇫🇷 France</option>
+              <option value="US">🇺🇸 United States</option>
+              <option value="GB">🇬🇧 United Kingdom</option>
+              <option value="DE">🇩🇪 Germany</option>
+              <option value="IT">🇮🇹 Italy</option>
+              <option value="ES">🇪🇸 Spain</option>
+              <option value="MA">🇲🇦 Morocco</option>
+              <option value="BR">🇧🇷 Brazil</option>
+              <option value="AU">🇦🇺 Australia</option>
+              <option value="CA">🇨🇦 Canada</option>
+              <option value="JP">🇯🇵 Japan</option>
+              <option value="AE">🇦🇪 UAE</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label class="form-label">City</label>
+            <input class="form-input" id="s-city" placeholder="Paris, NYC, London…" value="Paris" />
+          </div>
+          <div class="form-grp">
+            <label class="form-label">Category</label>
+            <select class="form-select" id="s-cat">
+              <option value="restaurants">🍕 Restaurants</option>
+              <option value="beauty">💇 Beauty & Hair</option>
+              <option value="plumbers">🔧 Plumbers</option>
+              <option value="lawyers">⚖️ Lawyers</option>
+              <option value="healthcare">🏥 Healthcare</option>
+              <option value="construction">🏗️ Construction</option>
+              <option value="retail">🏪 Retail Stores</option>
+              <option value="auto">🚗 Auto Services</option>
+              <option value="hotels">🏨 Hotels & B&Bs</option>
+              <option value="photographers">📸 Photographers</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label class="form-label">Target Issue</label>
+            <select class="form-select" id="s-issue">
+              <option value="no_website">No Website</option>
+              <option value="outdated">Outdated Website</option>
+              <option value="no_social">No Social Media</option>
+              <option value="weak_seo">Weak SEO</option>
+              <option value="all">All Issues</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label class="form-label">Radius</label>
+            <select class="form-select" id="s-radius">
+              <option>5 km</option>
+              <option selected>10 km</option>
+              <option>25 km</option>
+              <option>50 km</option>
+              <option>Nationwide</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label class="form-label">&nbsp;</label>
+            <button class="btn btn-primary" onclick="runLeadSearch()" id="search-btn" style="height:38px;padding:0 18px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--text3);font-weight:500">FILTER:</span>
+        <div class="chip-row" id="chip-filters">
+          <span class="chip on" onclick="toggleChip(this)">No Website</span>
+          <span class="chip" onclick="toggleChip(this)">Outdated Website</span>
+          <span class="chip" onclick="toggleChip(this)">No Google Maps</span>
+          <span class="chip" onclick="toggleChip(this)">No Social Media</span>
+          <span class="chip" onclick="toggleChip(this)">Weak SEO</span>
+          <span class="chip" onclick="toggleChip(this)">No Reviews</span>
+          <span class="chip" onclick="toggleChip(this)">Rating &lt; 3.5★</span>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-ghost" onclick="toast('📊 Export','Downloading leads as CSV…')" style="font-size:11px">Export CSV</button>
+          <button class="btn btn-primary" onclick="addToCampaignFlow()" style="font-size:11px">Add to Campaign</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input placeholder="Filter results…" oninput="filterLeads(this.value)" id="lead-filter-input" />
+        </div>
+        <div style="flex:1"></div>
+        <span id="result-count" class="result-count"></span>
+        <button class="btn btn-ghost" style="font-size:11px" onclick="enrichSelected()">✨ AI Enrich Selected</button>
+      </div>
+
+      <div class="tbl-container">
+        <table class="tbl" style="width:100%">
+          <thead>
+            <tr>
+              <th style="width:36px"><input type="checkbox" class="tbl-check" id="check-all" onchange="toggleAll(this)"/></th>
+              <th>Business</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Issues Detected</th>
+              <th>AI Score</th>
+              <th>Status</th>
+              <th>Source</th>
+              <th style="width:80px"></th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- AI source note -->
+      <div style="margin-top:10px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);font-size:11px;color:var(--text3);display:flex;align-items:center;gap:8px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--accent2)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Data source: <strong style="color:var(--text2)">Mock Intelligence Layer</strong> · Ready for Google Places API, Google Maps API, Yelp API, OpenStreetMap, and third-party enrichment providers. Swap <code style="font-family:var(--font-mono);background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:10px">LeadService.search()</code> to connect real APIs.
+      </div>
+    </div>
+
+    <!-- ════════════════ CAMPAIGNS ════════════════ -->
+    <div class="page" id="page-campaigns">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+        <div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:3px">Campaigns</div>
+          <div style="font-size:12px;color:var(--text3)">Multi-step outreach sequences with AI personalisation</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="toast('📋 Templates','Choose from 12 pre-built campaign templates.')">Templates</button>
+          <button class="btn btn-primary" onclick="newCampaignFlow()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Campaign
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="stats-row" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+        <div class="stat"><div class="stat-label">Active Campaigns</div><div class="stat-val" style="font-size:20px;color:var(--accent2)">3</div></div>
+        <div class="stat"><div class="stat-label">Total Contacts</div><div class="stat-val" style="font-size:20px;color:var(--text)">11,500</div></div>
+        <div class="stat"><div class="stat-label">Avg Open Rate</div><div class="stat-val" style="font-size:20px;color:var(--green)">41.4%</div></div>
+        <div class="stat"><div class="stat-label">Avg Reply Rate</div><div class="stat-val" style="font-size:20px;color:var(--amber)">17.6%</div></div>
+      </div>
+
+      <div id="campaigns-list"></div>
+    </div>
+
+    <!-- ════════════════ AI COMPOSE ════════════════ -->
+    <div class="page" id="page-compose">
+      <div class="compose-wrap">
+        <!-- Left panel -->
+        <div class="compose-panel">
+          <div class="card card-sm">
+            <div class="card-hd" style="margin-bottom:10px"><div class="card-title">Target Lead</div></div>
+            <div class="form-grp" style="margin-bottom:8px">
+              <label class="form-label">Business</label>
+              <input class="form-input" id="c-biz" value="Trattoria Bella Napoli" />
+            </div>
+            <div class="form-grp">
+              <label class="form-label">Location</label>
+              <input class="form-input" id="c-loc" value="Paris, France" />
+            </div>
+          </div>
+
+          <div class="card card-sm">
+            <div class="card-hd" style="margin-bottom:10px"><div class="card-title">Your Service</div></div>
+            <div class="form-grp" style="margin-bottom:8px">
+              <label class="form-label">Pitch</label>
+              <select class="form-select" id="c-service">
+                <option>Professional Website Design</option>
+                <option>Local SEO Package</option>
+                <option>Social Media Management</option>
+                <option>Google My Business Setup</option>
+                <option>Full Digital Presence Package</option>
+                <option>E-commerce Store Build</option>
+              </select>
+            </div>
+            <div class="form-grp">
+              <label class="form-label">Language</label>
+              <select class="form-select" id="c-lang">
+                <option>🇺🇸 English</option>
+                <option>🇫🇷 French</option>
+                <option>🇩🇪 German</option>
+                <option>🇮🇹 Italian</option>
+                <option>🇪🇸 Spanish</option>
+                <option>🇦🇪 Arabic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card card-sm">
+            <div class="card-hd" style="margin-bottom:10px"><div class="card-title">Email Tone</div></div>
+            <div class="tone-grid" id="tone-grid">
+              <div class="tone-opt sel" onclick="selectTone(this)"><div class="tone-emoji">🤝</div><div class="tone-lbl">Friendly</div></div>
+              <div class="tone-opt" onclick="selectTone(this)"><div class="tone-emoji">💼</div><div class="tone-lbl">Professional</div></div>
+              <div class="tone-opt" onclick="selectTone(this)"><div class="tone-emoji">🔥</div><div class="tone-lbl">Direct</div></div>
+              <div class="tone-opt" onclick="selectTone(this)"><div class="tone-emoji">💬</div><div class="tone-lbl">Casual</div></div>
+            </div>
+          </div>
+
+          <div class="card card-sm">
+            <div class="card-hd" style="margin-bottom:10px"><div class="card-title">Sequence</div></div>
+            <div class="seq-step"><div class="seq-num">1</div><div class="seq-info"><div class="seq-title">Initial Email</div><div class="seq-delay">Send immediately</div></div><span class="badge badge-blue">Active</span></div>
+            <div class="seq-step"><div class="seq-num">2</div><div class="seq-info"><div class="seq-title">Follow-up</div><div class="seq-delay">Day 3 if no reply</div></div></div>
+            <div class="seq-step"><div class="seq-num">3</div><div class="seq-info"><div class="seq-title">Last Attempt</div><div class="seq-delay">Day 7 if no reply</div></div></div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="generateEmail()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate with AI · 3 credits
+          </button>
+        </div>
+
+        <!-- Right: preview -->
+        <div class="compose-preview">
+          <div class="compose-preview-top">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="width:32px;height:32px;border-radius:50%;background:conic-gradient(var(--accent3),var(--purple),var(--cyan),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;letter-spacing:.04em;position:relative;animation:spin 4s linear infinite">
+                <div style="position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--accent2)">AI</div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:600">AI-Generated Email</div>
+                <div style="font-size:10px;color:var(--text3)" id="email-status">Personalised using business intelligence</div>
+              </div>
+              <div style="margin-left:auto;display:flex;gap:6px">
+                <button class="btn btn-ghost" style="font-size:11px" onclick="toast('📋 Copied','Email copied to clipboard.')">Copy</button>
+                <button class="btn btn-ghost" style="font-size:11px" onclick="toast('💾 Saved','Email saved as template.')">Save</button>
+              </div>
+            </div>
+            <div style="font-size:11px">
+              <div class="email-field-row"><span class="efl">To:</span><span style="color:var(--text2)">owner@trattoriabellanapoli.fr</span></div>
+              <div class="email-field-row"><span class="efl">Sub:</span><span id="email-subject" style="color:var(--text)">I noticed Trattoria Bella Napoli doesn't have a website yet…</span></div>
+            </div>
+          </div>
+          <div class="compose-body" style="flex:1;overflow-y:auto">
+            <div class="compose-body-text" id="email-body">Hi there,
+
+I came across Trattoria Bella Napoli while searching for Italian restaurants in the 3rd arrondissement of Paris — the photos on Google Maps look incredible, and the reviews speak for themselves.
+
+I noticed you don't currently have a website, which means you might be missing out on dozens of online reservations every week from customers searching for Italian restaurants in your area.
+
+I build professional, mobile-friendly websites specifically for local restaurants. A typical site includes:
+
+  · Online menu & reservation form
+  · Google Maps integration
+  · SEO-optimised for local searches
+  · WhatsApp booking button
+  · Ready in 7–10 days
+
+I'd love to create a free mockup of what a site for Bella Napoli could look like — no obligation, no cost.
+
+Would you be open to a quick 10-minute call this week?
+
+Warm regards,
+[Your Name]</div>
+          </div>
+          <div class="compose-footer">
+            <button class="btn btn-primary" onclick="toast('✈️ Campaign added','Email added to sequence. 3 credits deducted.')">Add to Campaign</button>
+            <button class="btn btn-ghost" onclick="generateEmail()">Regenerate</button>
+            <div style="margin-left:auto;font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              3 credits used
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ INBOX ════════════════ -->
+    <div class="page" id="page-inbox">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-size:15px;font-weight:600">Multi-Inbox</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <div id="inbox-tags"></div>
+          <button class="btn btn-ghost" style="font-size:11px" onclick="toast('📬 Inbox Connected','New inbox added successfully.')">+ Add Inbox</button>
+        </div>
+      </div>
+      <div class="inbox-wrap">
+        <div class="inbox-list">
+          <div class="inbox-search">
+            <input placeholder="Search messages…" />
+          </div>
+          <div id="inbox-list-items"></div>
+        </div>
+        <div class="inbox-detail" id="inbox-detail">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ ANALYTICS ════════════════ -->
+    <div class="page" id="page-analytics">
+      <div style="font-size:15px;font-weight:600;margin-bottom:16px">Analytics & Intelligence</div>
+
+      <div class="stats-row" style="margin-bottom:20px">
+        <div class="stat"><div class="stat-label">Leads Generated</div><div class="stat-val stat-green" style="font-size:22px">48,392</div><div class="stat-trend"><span class="trend-neu">All time</span></div></div>
+        <div class="stat"><div class="stat-label">Avg Open Rate</div><div class="stat-val stat-accent" style="font-size:22px">42.1%</div><div class="stat-trend"><span class="trend-up">↑ 2x industry avg</span></div></div>
+        <div class="stat"><div class="stat-label">Deals Closed</div><div class="stat-val stat-amber" style="font-size:22px">127</div><div class="stat-trend"><span class="trend-up">↑ 23% MoM</span></div></div>
+        <div class="stat"><div class="stat-label">Revenue</div><div class="stat-val stat-purple" style="font-size:22px">$38.4k</div><div class="stat-trend"><span class="trend-up">↑ All time</span></div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Email Funnel</div></div>
+          <div id="funnel-rows"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Top Categories by Reply Rate</div></div>
+          <div id="category-rows"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Outreach Heatmap — Last 12 Weeks</div><span class="badge badge-blue">Daily sends</span></div>
+        <div style="display:flex;gap:4px;margin-bottom:6px">
+          <span style="font-size:9px;color:var(--text3);width:30px"></span>
+          <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:3px">
+            <span style="font-size:9px;color:var(--text3);text-align:center">W1</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W2</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W3</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W4</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W5</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W6</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W7</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W8</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W9</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W10</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W11</span>
+            <span style="font-size:9px;color:var(--text3);text-align:center">W12</span>
+          </div>
+        </div>
+        <div id="heatmap" style="display:flex;gap:4px"></div>
+      </div>
+    </div>
+
+    <!-- ════════════════ CREDITS & PLANS ════════════════ -->
+    <div class="page" id="page-credits">
+      <div style="font-size:15px;font-weight:600;margin-bottom:16px">Credits & Subscription</div>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Your Current Balance</div></div>
+          <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:10px">
+            <div style="font-family:var(--font-mono);font-size:42px;font-weight:500;color:var(--accent2);line-height:1" id="cr-balance">6,750</div>
+            <div style="font-size:13px;color:var(--text3);padding-bottom:6px">/ 10,000 credits</div>
+          </div>
+          <div class="prog" style="height:6px;margin-bottom:8px"><div class="prog-fill prog-blue" style="width:67.5%"></div></div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:16px">Resets on June 1, 2026 · Pro Plan</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+            <button class="btn btn-primary" style="justify-content:center" onclick="buyCredits(500)">Buy 500 credits · $9</button>
+            <button class="btn btn-ghost" style="justify-content:center" onclick="buyCredits(2000)">Buy 2,000 · $29</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">Credit Usage by Action</div></div>
+          <div id="credit-usage-rows"></div>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">Available Plans</div>
+      <div class="grid-3" id="plan-cards"></div>
+
+      <!-- Transaction history -->
+      <div style="font-size:13px;font-weight:600;margin:20px 0 10px">Recent Transactions</div>
+      <div class="tbl-container">
+        <table class="tbl"><thead><tr><th>Date</th><th>Action</th><th>Amount</th><th>Balance After</th><th>Reference</th></tr></thead>
+        <tbody id="credit-history"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ════════════════ SETTINGS ════════════════ -->
+    <div class="page" id="page-settings">
+      <div style="font-size:15px;font-weight:600;margin-bottom:16px">Settings</div>
+      <div class="settings-wrap">
+        <div class="settings-nav">
+          <div class="sn-item active" onclick="switchSettings(this,'set-account')">Account</div>
+          <div class="sn-item" onclick="switchSettings(this,'set-inboxes')">Email Inboxes</div>
+          <div class="sn-item" onclick="switchSettings(this,'set-api')">API Keys</div>
+          <div class="sn-item" onclick="switchSettings(this,'set-ai')">AI Settings</div>
+          <div class="sn-item" onclick="switchSettings(this,'set-team')">Team</div>
+          <div class="sn-item" onclick="switchSettings(this,'set-notifs')">Notifications</div>
+        </div>
+        <div class="settings-content">
+          <div id="set-account">
+            <div class="ss-title">Account Profile</div>
+            <div class="grid-2" style="margin-bottom:10px">
+              <div class="form-grp"><label class="form-label">First Name</label><input class="form-input" value="John" /></div>
+              <div class="form-grp"><label class="form-label">Last Name</label><input class="form-input" value="Doe" /></div>
+            </div>
+            <div class="form-grp" style="margin-bottom:10px"><label class="form-label">Email</label><input class="form-input" value="john@agency.com" /></div>
+            <div class="form-grp" style="margin-bottom:14px"><label class="form-label">Agency Name</label><input class="form-input" value="Doe Digital Agency" /></div>
+            <button class="btn btn-primary" onclick="toast('✅ Saved','Profile updated successfully.')">Save Changes</button>
+          </div>
+          <div id="set-inboxes" style="display:none">
+            <div class="ss-title">Connected Inboxes</div>
+            <div id="inbox-settings-list"></div>
+            <button class="btn btn-ghost" style="margin-top:10px" onclick="toast('📬 Inbox Wizard','Connect Gmail, Outlook, or custom SMTP.')">+ Connect New Inbox</button>
+          </div>
+          <div id="set-api" style="display:none">
+            <div class="ss-title">API Configuration</div>
+            <div class="section-subtitle">These API keys connect real data providers. Currently running on Mock Intelligence Layer.</div>
+            <div id="api-key-rows"></div>
+          </div>
+          <div id="set-ai" style="display:none">
+            <div class="ss-title">AI & Automation</div>
+            <div id="ai-toggles"></div>
+            <div style="margin-top:16px">
+              <div class="form-grp" style="margin-bottom:10px"><label class="form-label">Default AI Model</label>
+                <select class="form-select"><option>GPT-4o (Recommended)</option><option>GPT-4-turbo</option><option>GPT-3.5-turbo (Faster)</option></select>
+              </div>
+            </div>
+          </div>
+          <div id="set-team" style="display:none">
+            <div class="ss-title">Team Members</div>
+            <div id="team-rows"></div>
+            <button class="btn btn-ghost" style="margin-top:10px" onclick="toast('📧 Invite Sent','Team invitation email sent.')">+ Invite Member</button>
+          </div>
+          <div id="set-notifs" style="display:none">
+            <div class="ss-title">Notification Preferences</div>
+            <div id="notif-toggles"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- Toast -->
+<div id="toast"><div id="toast-title"></div><div id="toast-body"></div></div>
+
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// MOCK DATA SERVICE LAYER
+// Architecture: Each service module has a clear interface.
+// To swap mock → real API: replace the service implementation
+// without changing any UI code.
+// ════════════════════════════════════════════════════════════════
+
+const Services = {
+
+  // ── Lead Service ──────────────────────────────────────────────
+  // Real API swap: replace generateLeads() with calls to:
+  // Google Places API, Google Maps API, Yelp API, OpenStreetMap
+  LeadService: {
+    _businessNames: {
+      restaurants:["Le Petit Bistrot","Chez Marie","Café des Arts","Sakura Sushi","Brasserie du Marais","Pho Saigon","Boulangerie Dupont","La Bella Roma","El Rincón Español","The Golden Spoon","Maison Laduree","Trattoria Milano","Café Istanbul","Beirut Garden","Casa Lisboa","Noodle Palace"],
+      beauty:["Salon Élégance","Hair Studio Pro","Beauté Parisienne","GlowUp Studio","The Mane Attraction","Chic Coiffure","Belle & Bright","Roots Hair Co","Studio Lumière","Curl Theory"],
+      plumbers:["Fix-It Fast Plumbing","Aqua Solutions","Premier Pipe Co","Rapid Response Plumbing","City Flow Services","LeakStop Pro","Hydro Masters","Quick Drain Ltd"],
+      lawyers:["Cabinet Dupont","LexGroup Advisory","Firm & Associates","Maître Legal","Conseil Juridique","Justice Partners","The Law Collective","Rights & Claims"],
+      healthcare:["Clinique du Centre","Family Medical Group","Santé Plus","MedCare Clinic","Dr. Silva & Partners","HealthFirst Centre","Vitalis Medical"],
+      construction:["BuildRight Pro","Construct Masters","Foundation First","Prime Renovations","SkyBuild Group","Urban Contractors","Elite Build Co"],
+      retail:["La Boutique Moderne","Urban Finds","Style & Co","The Corner Shop","Trend Market","Craft & More","Local Goods Store"],
+      auto:["Auto Prestige","CarFix Express","Mécanique du Centre","SpeedService Garage","Euro Auto Care","Precision Motors","Quick Lube & Go"],
+      hotels:["Hôtel des Arts","B&B Le Jardin","Maison d'Hôtes Riviera","City Lodge","The Harbour Inn","Boutique Stay","Rest & Go Hostel"],
+      photographers:["Studio Lumière","SnapPro Paris","Frame & Click","Vivid Lens Studio","Portrait Perfect","Light & Shadow Co","The Photo Atelier"]
+    },
+    _streets:{FR:["Rue de Rivoli","Blvd Haussmann","Rue Saint-Denis","Rue de Bretagne","Rue des Rosiers","Avenue Victoria","Rue du Temple","Rue Montorgueil","Rue de la Paix","Rue Saint-Honoré"],US:["Main St","Oak Ave","Broadway","5th Avenue","Market St","Pine Street","Lake Blvd","Central Ave","Park Road","Commerce Drive"],GB:["High Street","Church Lane","The Broadway","Victoria Road","Kings Road","Oxford Street","Baker Street","Regent Street","Bond Street","Fleet Street"],DE:["Hauptstraße","Bahnhofstr","Marktplatz","Ringstraße","Schillerstr","Goethestr","Mozartweg","Bismarckstr"],IT:["Via Roma","Corso Italia","Via Garibaldi","Piazza Navona","Via Veneto","Corso Umberto","Via Nazionale"],ES:["Calle Mayor","Gran Vía","Paseo de Gracia","Calle Real","Rambla Catalunya","Avenida Diagonal"],MA:["Avenue Mohammed V","Rue Ibn Battuta","Boulevard Hassan II","Rue du Souk","Avenue des FAR","Rue Allal"],BR:["Rua Augusta","Avenida Paulista","Rua Oscar Freire","Avenida Brigadeiro","Alameda Santos"],AU:["George St","Pitt St","Collins St","Bourke St","Flinders Lane","Swanston St"]},
+    _issues:["No Website","Outdated Website","No Social Media","Weak SEO","No Reviews","Rating < 3.5★","No Google Maps"],
+    _emojis:{restaurants:"🍕",beauty:"💇",plumbers:"🔧",lawyers:"⚖️",healthcare:"🏥",construction:"🏗️",retail:"🏪",auto:"🚗",hotels:"🏨",photographers:"📸"},
+
+    async search(params) {
+      // MOCK: Simulates API call delay
+      // REAL: await fetch(`/api/leads/search`, {method:'POST',body:JSON.stringify(params)})
+      await delay(800 + Math.random()*600);
+      return this._generateLeads(params);
+    },
+
+    _generateLeads(params) {
+      const cat = params.category || 'restaurants';
+      const country = params.country || 'FR';
+      const city = params.city || 'Paris';
+      const names = this._businessNames[cat] || this._businessNames.restaurants;
+      const streets = this._streets[country] || this._streets.FR;
+      const emoji = this._emojis[cat] || '🏪';
+      const count = 15 + Math.floor(Math.random()*20);
+      const leads = [];
+      const usedNames = new Set();
+      for(let i=0;i<Math.min(count,names.length*2);i++){
+        let name = names[i % names.length];
+        if(usedNames.has(name)) name = name + ' ' + ['Nord','Sud','Est','Centre','Premium','Express'][Math.floor(Math.random()*6)];
+        usedNames.add(name);
+        const issueCount = 1 + Math.floor(Math.random()*3);
+        const shuffled = [...this._issues].sort(()=>Math.random()-.5);
+        const issues = shuffled.slice(0,issueCount);
+        const score = Math.floor(Math.random()*40)+60;
+        const hasEmail = Math.random()>.4;
+        const streetNum = Math.floor(Math.random()*200)+1;
+        const street = streets[Math.floor(Math.random()*streets.length)];
+        leads.push({
+          id:'lead_'+Math.random().toString(36).slice(2,10),
+          emoji, name,
+          address:`${streetNum} ${street}, ${city}`,
+          category:cat, country, city,
+          issues,
+          score,
+          scoreLabel: score>=80?'HOT':score>=65?'WARM':'COLD',
+          email: hasEmail ? name.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)+'@'+(name.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8)||'business')+'.'+{FR:'fr',US:'com',GB:'co.uk',DE:'de',IT:'it',ES:'es',MA:'ma',BR:'com.br',AU:'com.au',CA:'ca'}[country] : null,
+          phone: Math.random()>.5 ? '+'+Math.floor(Math.random()*9000000000+1000000000) : null,
+          status:'new',
+          source: ['Google Maps','Yelp','OpenStreetMap','Google Places'][Math.floor(Math.random()*4)],
+          rating: (2.5+Math.random()*2.5).toFixed(1),
+          reviews: Math.floor(Math.random()*200),
+          enriched: false,
+        });
+      }
+      return { leads, total: count + Math.floor(Math.random()*300)+50, city, country, category:cat };
+    },
+
+    async enrich(leadId) {
+      // MOCK: Simulates enrichment API
+      // REAL: await fetch('/api/leads/enrich', {method:'POST',body:JSON.stringify({leadId})})
+      await delay(1200);
+      return { email:'owner@business.com', linkedin:'linkedin.com/in/owner', phone:'+33612345678', enriched:true };
+    }
+  },
+
+  // ── Campaign Service ──────────────────────────────────────────
+  CampaignService: {
+    _campaigns: [
+      {id:'c1',name:'Web Design Outreach — Europe',emoji:'🌍',color:'#4f7fff',status:'active',sent:3420,total:5000,openRate:44,replyRate:19,bounceRate:1.1,contacts:5000,startDate:'2024-01-10',inboxes:['hello@agency.com'],steps:3,lastActivity:'2 min ago'},
+      {id:'c2',name:'Restaurant Leads — United States',emoji:'🇺🇸',color:'#10d080',status:'active',sent:1280,total:3000,openRate:38,replyRate:14,bounceRate:0.8,contacts:3000,startDate:'2024-01-15',inboxes:['us@agency.com'],steps:5,lastActivity:'1h ago'},
+      {id:'c3',name:'SEO Upsell — United Kingdom',emoji:'🔍',color:'#f59e0b',status:'paused',sent:860,total:2000,openRate:31,replyRate:11,bounceRate:2.1,contacts:2000,startDate:'2024-01-08',inboxes:['uk@agency.com'],steps:3,lastActivity:'3h ago'},
+      {id:'c4',name:'Beauty Salons — France',emoji:'💇',color:'#a78bfa',status:'draft',sent:0,total:1500,openRate:0,replyRate:0,bounceRate:0,contacts:1500,startDate:null,inboxes:[],steps:3,lastActivity:'Created today'},
+    ],
+    getAll() { return this._campaigns; },
+    async launch(id) {
+      await delay(600);
+      const c = this._campaigns.find(x=>x.id===id);
+      if(c){ c.status = c.status==='active'?'paused':'active'; }
+      return c;
+    }
+  },
+
+  // ── AI Email Service ─────────────────────────────────────────
+  AIService: {
+    _templates: [
+      {tone:'Friendly',template:`Hi there,\n\nI came across {biz} while searching for {cat} in {city} — the photos on Google Maps look incredible, and the reviews speak for themselves.\n\nI noticed you don't currently have a website, which means you might be missing out on dozens of reservations and new customers who search online every day.\n\nI build professional, mobile-friendly websites specifically for local {cat}. A typical project includes:\n\n  · Online menu & booking form\n  · Google Maps integration\n  · SEO-optimised for local searches\n  · Ready in 7–10 days\n\nI'd love to create a free mockup of what a site for {biz} could look like — no strings attached.\n\nWould you be open to a quick 10-minute call this week?\n\nWarm regards,\n[Your Name]`},
+      {tone:'Professional',template:`Dear {biz} Team,\n\nI am reaching out as I specialise in digital presence solutions for {cat} businesses in {city}.\n\nAfter reviewing your business online, I noticed an opportunity to significantly expand your customer reach through a professional website. Currently, potential customers searching for {cat} in your area cannot find you online — representing a substantial untapped revenue stream.\n\nOur services include:\n\n  · Custom website development (7–10 day delivery)\n  · Local SEO optimisation\n  · Google Business Profile management\n  · Monthly performance reporting\n\nI would welcome the opportunity to discuss how we can increase your bookings by an average of 40% within 90 days.\n\nPlease let me know your availability for a brief call.\n\nBest regards,\n[Your Name]`},
+      {tone:'Direct',template:`Hi,\n\n{biz} has no website — that's costing you customers every single day.\n\nI build websites for {cat} in {city}. Fast, professional, affordable.\n\nFree mockup. No commitment. 10-minute call.\n\nInterested?\n\n[Your Name]`},
+      {tone:'Casual',template:`Hey!\n\nFound {biz} on Google Maps and just had to reach out. Love what you're doing — but I noticed you don't have a website yet!\n\nI help {cat} like yours get online quickly and look amazing doing it. We're talking a full site in under 2 weeks, built to bring in more bookings on autopilot.\n\nCould even put together a quick free mockup so you can see what it'd look like. Zero pressure.\n\nWorth a chat?\n\n[Your Name]`},
+    ],
+    async generate(params) {
+      // MOCK: Template-based generation with variable injection
+      // REAL: await fetch('/api/ai/compose', {method:'POST',body:JSON.stringify(params)})
+      await delay(1500 + Math.random()*1000);
+      const tpl = this._templates.find(t=>t.tone===params.tone) || this._templates[0];
+      const body = tpl.template
+        .replace(/{biz}/g, params.business||'your business')
+        .replace(/{city}/g, params.location||'your city')
+        .replace(/{cat}/g, params.service?.toLowerCase().includes('seo')?'businesses':params.category||'businesses');
+      const subject = `I noticed ${params.business||'your business'} doesn't have a website yet…`;
+      return { subject, body };
+    }
+  },
+
+  // ── Inbox Service ─────────────────────────────────────────────
+  InboxService: {
+    _messages: [
+      {id:'m1',from:'Marco Bianchi',biz:'Trattoria Milano',email:'marco@trattoriamilano.it',campaign:'Web Design EU',time:'1h ago',unread:true,body:`Hello,\n\nThank you for reaching out! I've been thinking about getting a website for the restaurant for a while now, but wasn't sure where to start.\n\nThe mockup idea sounds great — could you send me some examples of your previous work for restaurants?\n\nAlso, what would be the approximate cost for a basic website?\n\nBest,\nMarco`,replied:false},
+      {id:'m2',from:'Sarah Mitchell',biz:'Mitchell Beauty Salon',email:'sarah@mitchellbeauty.co.uk',campaign:'Beauty UK',time:'3h ago',unread:true,body:`Hi there,\n\nYes, I'd love to know more about your services! We've been meaning to get a proper website sorted for ages.\n\nCan you tell me more about the process and how long it takes?\n\nSarah`,replied:false},
+      {id:'m3',from:'Pedro Alves',biz:'Café Lisboa',email:'pedro@cafelisboa.pt',campaign:'Restaurant EU',time:'5h ago',unread:true,body:`Olá,\n\nCan you send me a price list please? We're interested but need to know the costs first.\n\nPedro`,replied:false},
+      {id:'m4',from:'Ana Gruber',biz:'Gruber Elektrik GmbH',email:'ana@gruberelektrik.de',campaign:'Trades DE',time:'1d ago',unread:false,body:`Guten Tag,\n\nWe already have someone working on our site, but thanks for reaching out. Maybe next year.\n\nMit freundlichen Grüßen,\nAna`,replied:true},
+      {id:'m5',from:'James Holden',biz:'Holden Plumbing Services',email:'james@holdenplumbing.com.au',campaign:'Trades AU',time:'2d ago',unread:false,body:`G'day,\n\nInteresting offer! What does the process look like exactly? Do we need to provide content or do you handle all of that?\n\nCheers,\nJames`,replied:false},
+    ],
+    getAll() { return this._messages; }
+  },
+
+  // ── Credits Service ───────────────────────────────────────────
+  CreditsService: {
+    _balance: 6750,
+    _history: [
+      {date:'Today, 14:22',action:'AI Email Generated',amount:-3,ref:'Campaign: Web Design EU'},
+      {date:'Today, 13:05',action:'Lead Search (50 leads)',amount:-5,ref:'Paris, Restaurants'},
+      {date:'Today, 11:30',action:'AI Enrich (5 leads)',amount:-25,ref:'Batch enrichment'},
+      {date:'Yesterday',action:'Monthly Reset',amount:+10000,ref:'Pro Plan renewal'},
+      {date:'Jan 14',action:'AI Email Generated',amount:-3,ref:'Campaign: Beauty UK'},
+      {date:'Jan 14',action:'Lead Search (50 leads)',amount:-5,ref:'London, Beauty'},
+      {date:'Jan 13',action:'CSV Export (200 rows)',amount:-4,ref:'US Restaurant leads'},
+      {date:'Jan 13',action:'AI Sequence (5 steps)',amount:-10,ref:'Campaign: Restaurant US'},
+    ],
+    _actions:[
+      {action:'Search 50 leads',cost:5,color:'blue'},
+      {action:'AI email (1 step)',cost:3,color:'purple'},
+      {action:'AI sequence (5 steps)',cost:10,color:'purple'},
+      {action:'Lead enrichment',cost:5,color:'amber'},
+      {action:'AI reply suggestion',cost:1,color:'green'},
+      {action:'CSV export per 100',cost:2,color:'blue'},
+      {action:'AI score recalc',cost:1,color:'green'},
+    ],
+    getBalance() { return this._balance; },
+    getHistory() { return this._history; },
+    getActions() { return this._actions; },
+    async deduct(amount, action, ref) {
+      // REAL: await fetch('/api/credits/deduct', {method:'POST',body:JSON.stringify({amount,action,ref})})
+      await delay(200);
+      this._balance -= amount;
+      const now = new Date();
+      this._history.unshift({date:`Today, ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`,action,amount:-amount,ref});
+      return this._balance;
+    },
+    async add(amount) {
+      await delay(800);
+      this._balance += amount;
+      return this._balance;
+    }
+  },
+
+  // ── Analytics Service ─────────────────────────────────────────
+  AnalyticsService: {
+    getFunnel() {
+      return [
+        {label:'Emails Sent',value:12847,pct:100,color:'#4f7fff'},
+        {label:'Delivered',value:12541,pct:97,color:'#4f7fff'},
+        {label:'Opened',value:5289,pct:42,color:'#06d6f0'},
+        {label:'Clicked',value:1208,pct:9.4,color:'#10d080'},
+        {label:'Replied',value:2351,pct:18.3,color:'#f59e0b'},
+        {label:'Converted',value:127,pct:1.0,color:'#a78bfa'},
+      ];
+    },
+    getCategories() {
+      return [
+        {cat:'🍕 Restaurants',reply:'24.1%',score:'hot'},
+        {cat:'💇 Beauty & Hair',reply:'21.8%',score:'hot'},
+        {cat:'🔧 Plumbers',reply:'18.5%',score:'warm'},
+        {cat:'🏥 Healthcare',reply:'16.2%',score:'warm'},
+        {cat:'🏗️ Construction',reply:'13.7%',score:'warm'},
+        {cat:'⚖️ Lawyers',reply:'12.3%',score:'cold'},
+      ];
+    },
+    getHeatmap() {
+      return Array.from({length:7},()=>Array.from({length:12},()=>Math.random()));
+    },
+    getDailyBars() {
+      return [0.4,0.62,0.55,0.80,0.45,0.90,0.70];
+    }
+  }
+};
+
+// ════════════════════════════════════════════════════════════════
+// STATIC MOCK DATA (non-service data)
+// ════════════════════════════════════════════════════════════════
+
+const PLANS = [
+  {name:'Starter',price:'$29',per:'/mo',credits:1000,inboxes:1,leads:'500/mo',campaigns:3,members:1,features:['Basic lead search','AI email (limited)','1 inbox','CSV export','Email support'],recommended:false},
+  {name:'Pro',price:'$79',per:'/mo',credits:5000,inboxes:5,leads:'5,000/mo',campaigns:'Unlimited',members:5,features:['All countries + cities','AI compose + sequences','5 inboxes','Webhook integrations','Priority support','Analytics dashboard'],recommended:true},
+  {name:'Agency',price:'$199',per:'/mo',credits:25000,inboxes:'∞',leads:'Unlimited',campaigns:'Unlimited',members:'Unlimited',features:['White-label reports','Sub-accounts','API access','Dedicated account manager','Custom integrations','SLA guarantee'],recommended:false},
+];
+
+const API_KEYS = [
+  {provider:'Google Places API',key:'',placeholder:'AIzaSy…',status:'mock',desc:'Lead discovery in Google Maps ecosystem'},
+  {provider:'Google Maps API',key:'',placeholder:'AIzaSy…',status:'mock',desc:'Address validation & geolocation'},
+  {provider:'Yelp Fusion API',key:'',placeholder:'yelp_…',status:'mock',desc:'Business discovery & reviews (US/Canada)'},
+  {provider:'OpenStreetMap / Overpass',key:'N/A',placeholder:'No key needed',status:'free',desc:'Free worldwide map data'},
+  {provider:'Hunter.io',key:'',placeholder:'hunter_…',status:'mock',desc:'Email finder & verification'},
+  {provider:'OpenAI API',key:'',placeholder:'sk-…',status:'mock',desc:'AI email generation & scoring'},
+  {provider:'Resend',key:'',placeholder:'re_…',status:'mock',desc:'Transactional email delivery'},
+];
+
+const AI_TOGGLES = [
+  {label:'Auto-enrich new leads',desc:'Automatically find contact data for discovered leads',on:true},
+  {label:'AI follow-up suggestions',desc:'Get AI-suggested responses based on reply sentiment',on:true},
+  {label:'Smart send-time optimisation',desc:'Send at optimal time per recipient timezone',on:false},
+  {label:'Bounce rate auto-pause',desc:'Pause campaigns if bounce rate exceeds 2%',on:true},
+  {label:'AI score recalculation',desc:'Re-score leads weekly based on new data',on:false},
+];
+
+const NOTIF_TOGGLES = [
+  {label:'New reply received',desc:'Notify when a lead replies to your campaign',on:true},
+  {label:'Campaign completed',desc:'Alert when all sequence steps finish',on:true},
+  {label:'Low credits warning',desc:'Alert when balance drops below 500',on:true},
+  {label:'Daily summary digest',desc:'Email summary of daily outreach performance',on:false},
+  {label:'New lead found',desc:'Real-time alerts for high-score leads',on:false},
+];
+
+const TEAM_MEMBERS = [
+  {name:'John Doe',email:'john@agency.com',role:'Owner',avatar:'JD',active:true},
+  {name:'Alice Martin',email:'alice@agency.com',role:'Admin',avatar:'AM',active:true},
+  {name:'Bob Chen',email:'bob@agency.com',role:'Member',avatar:'BC',active:false},
+];
+
+// ════════════════════════════════════════════════════════════════
+// CORE APP STATE
+// ════════════════════════════════════════════════════════════════
+
+const App = {
+  currentPage: 'dashboard',
+  leads: [],
+  filteredLeads: [],
+  selectedInboxMsg: null,
+  toastTimer: null,
+  searchResults: null,
+};
+
+// ════════════════════════════════════════════════════════════════
+// UTILITIES
+// ════════════════════════════════════════════════════════════════
+
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function toast(title, body=''){
+  clearTimeout(App.toastTimer);
+  document.getElementById('toast-title').textContent=title;
+  document.getElementById('toast-body').textContent=body;
+  const el=document.getElementById('toast');
+  el.classList.add('show');
+  App.toastTimer=setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+function fmt(n){ return n>=1000?(n/1000).toFixed(1)+'k':n.toString(); }
+
+// ════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════════════
+
+const PAGE_META = {
+  dashboard:{title:'Dashboard',sub:'Overview',cta:'New Campaign',ctaFn:()=>navigate('campaigns')},
+  leads:{title:'Lead Search',sub:'AI Discovery Engine',cta:'Export Leads',ctaFn:()=>toast('📊 Export','Preparing CSV download…')},
+  campaigns:{title:'Campaigns',sub:'Outreach Sequences',cta:'New Campaign',ctaFn:newCampaignFlow},
+  compose:{title:'AI Compose',sub:'Email Generator',cta:'Save Template',ctaFn:()=>toast('💾 Saved','Template saved to library.')},
+  inbox:{title:'Inbox',sub:'Multi-Inbox Manager',cta:'Add Inbox',ctaFn:()=>toast('📬 Connect Inbox','Choose Gmail, Outlook, or SMTP.')},
+  analytics:{title:'Analytics',sub:'Performance Intelligence',cta:'Export Report',ctaFn:()=>toast('📈 Exporting','Report downloading…')},
+  credits:{title:'Credits & Plans',sub:'Usage & Billing',cta:'Buy Credits',ctaFn:()=>buyCredits(500)},
+  settings:{title:'Settings',sub:'Preferences',cta:'Save Changes',ctaFn:()=>toast('✅ Saved','Settings updated.')},
+};
+
+function navigate(page){
+  if(!PAGE_META[page]) return;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`page-${page}`)?.classList.add('active');
+  const m=PAGE_META[page];
+  document.getElementById('tb-title').innerHTML=`${m.title} <span class="topbar-sub">${m.sub}</span>`;
+  document.getElementById('tb-cta-label').textContent=m.cta;
+  document.getElementById('tb-cta').onclick=m.ctaFn||null;
+  App.currentPage=page;
+}
+
+document.querySelectorAll('.nav-item[data-page]').forEach(el=>{
+  el.addEventListener('click',()=>navigate(el.dataset.page));
+});
+
+// ════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════════════
+
+function initDashboard(){
+  // Bars
+  const bars=document.getElementById('dash-bars');
+  const data=Services.AnalyticsService.getDailyBars();
+  bars.innerHTML=data.map((v,i)=>`<div class="mini-bar ${i===6?'peak':v>=.7?'hi':v>=.5?'md':''}" style="height:${Math.max(v*100,5)}%"></div>`).join('');
+
+  // Activity
+  const acts=[
+    {color:'var(--green)',text:'<b>342 new leads</b> found · Paris, France · Restaurants without website',time:'2 min ago'},
+    {color:'var(--accent)',text:'<b>AI email generated</b> for "Web Design EU" campaign · 3 credits used',time:'18 min ago'},
+    {color:'var(--amber)',text:'<b>Reply received</b> from Marco Bianchi · Trattoria Milano',time:'1h ago'},
+    {color:'var(--cyan)',text:'<b>Campaign launched</b> SEO Upsell — UK · 2,000 contacts',time:'3h ago'},
+    {color:'var(--purple)',text:'<b>5 leads enriched</b> · email addresses found · 25 credits used',time:'5h ago'},
+  ];
+  document.getElementById('dash-activity').innerHTML=acts.map(a=>`
+    <div class="activity-item">
+      <div class="act-dot" style="background:${a.color}"></div>
+      <div><div class="act-text">${a.text}</div><div class="act-time">${a.time}</div></div>
+    </div>`).join('');
+
+  // Campaigns mini
+  const camps=Services.CampaignService.getAll().filter(c=>c.status!=='draft').slice(0,3);
+  document.getElementById('dash-camps').innerHTML=camps.map(c=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:12px;color:var(--text2)">${c.emoji} ${c.name}</span>
+        <span style="font-size:11px;font-family:var(--font-mono);color:${c.color}">${Math.round(c.sent/c.total*100)}%</span>
+      </div>
+      <div class="prog"><div class="prog-fill prog-blue" style="width:${c.sent/c.total*100}%;background:${c.color}"></div></div>
+    </div>`).join('');
+
+  // World dots
+  const dots=document.getElementById('world-dots');
+  const positions=[[22,40,'var(--accent)'],[46,35,'var(--green)'],[60,45,'var(--purple)'],[75,55,'var(--cyan)'],[30,55,'var(--accent)'],[52,60,'var(--amber)']];
+  dots.innerHTML=positions.map(([l,t,c],i)=>`<div class="world-dot" style="left:${l}%;top:${t}%;background:${c};animation-delay:${i*0.4}s"></div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// LEAD SEARCH
+// ════════════════════════════════════════════════════════════════
+
+async function runLeadSearch(){
+  const btn=document.getElementById('search-btn');
+  const tbody=document.getElementById('leads-tbody');
+  btn.textContent='Searching…';
+  btn.disabled=true;
+  tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text3)">
+    <div style="margin-bottom:8px">🔍 Scanning ${document.getElementById('s-city').value || 'city'} for leads…</div>
+    <div style="font-size:11px;color:var(--text3)">Querying intelligence sources…</div>
+  </td></tr>`;
+
+  const params={
+    country:document.getElementById('s-country').value,
+    city:document.getElementById('s-city').value||'Paris',
+    category:document.getElementById('s-cat').value,
+    issue:document.getElementById('s-issue').value,
+  };
+
+  try{
+    const result=await Services.LeadService.search(params);
+    App.leads=result.leads;
+    App.filteredLeads=[...result.leads];
+    renderLeads(result.leads);
+    document.getElementById('result-count').innerHTML=`Found <b>${result.total.toLocaleString()} leads</b> · Showing ${result.leads.length}`;
+    toast('✅ Search Complete',`${result.total.toLocaleString()} leads found in ${result.city}`);
+    // Deduct credits
+    Services.CreditsService.deduct(5,'Lead Search (50 leads)',`${result.city}, ${params.category}`);
+    updateCreditsWidget();
+  }catch(e){
+    tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--red)">Search failed. Try again.</td></tr>`;
+  }
+  btn.textContent='Search';
+  btn.disabled=false;
+}
+
+function renderLeads(leads){
+  const tbody=document.getElementById('leads-tbody');
+  if(!leads.length){
+    tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text3)">No leads found. Try adjusting your filters.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=leads.map(l=>`
+    <tr>
+      <td><input type="checkbox" class="tbl-check lead-check" data-id="${l.id}"/></td>
+      <td>
+        <div class="lead-biz">
+          <div class="lead-icon">${l.emoji}</div>
+          <div>
+            <div class="lead-name">${l.name}</div>
+            <div class="lead-addr">${l.address}</div>
+          </div>
+        </div>
+      </td>
+      <td><span style="font-size:11px;color:var(--text3)">${l.category}</span></td>
+      <td><span style="font-size:11px;color:var(--text2)">${l.city}, ${l.country}</span></td>
+      <td>
+        <div style="display:flex;flex-wrap:wrap;gap:3px">
+          ${l.issues.map(iss=>`<span class="badge ${iss==='No Website'?'badge-red':iss==='Outdated Website'?'badge-amber':iss==='No Social Media'?'badge-purple':'badge-gray'}">${iss}</span>`).join('')}
+        </div>
+      </td>
+      <td>
+        <span class="badge ${l.scoreLabel==='HOT'?'badge-green':l.scoreLabel==='WARM'?'badge-amber':'badge-gray'}">
+          <span class="score-dot" style="background:${l.scoreLabel==='HOT'?'var(--green)':l.scoreLabel==='WARM'?'var(--amber)':'var(--text3)'}"></span>
+          ${l.scoreLabel} ${l.score}
+        </span>
+      </td>
+      <td><span class="badge badge-gray">New</span></td>
+      <td><span style="font-size:10px;color:var(--text3)">${l.source}</span></td>
+      <td>
+        <button class="btn btn-ghost" style="font-size:10px;padding:4px 8px" onclick="quickAddLead('${l.id}','${l.name}')">+ Add</button>
+      </td>
+    </tr>`).join('');
+}
+
+function filterLeads(q){
+  const filtered=App.leads.filter(l=>
+    l.name.toLowerCase().includes(q.toLowerCase())||
+    l.address.toLowerCase().includes(q.toLowerCase())||
+    l.issues.some(i=>i.toLowerCase().includes(q.toLowerCase()))
+  );
+  App.filteredLeads=filtered;
+  renderLeads(filtered);
+  document.getElementById('result-count').innerHTML=`Showing <b>${filtered.length}</b> of ${App.leads.length} leads`;
+}
+
+function toggleAll(el){
+  document.querySelectorAll('.lead-check').forEach(c=>c.checked=el.checked);
+}
+
+function toggleChip(el){ el.classList.toggle('on'); }
+
+function quickAddLead(id,name){
+  toast('✅ Lead Added',`${name} added to active campaign.`);
+}
+
+function enrichSelected(){
+  const checked=document.querySelectorAll('.lead-check:checked');
+  if(!checked.length){ toast('⚠️ No leads selected','Select at least one lead to enrich.'); return; }
+  toast(`✨ Enriching ${checked.length} leads`,`Finding emails and social profiles… ${checked.length*5} credits will be used.`);
+}
+
+function addToCampaignFlow(){
+  const checked=document.querySelectorAll('.lead-check:checked');
+  if(!checked.length){ toast('⚠️ No leads selected','Select leads first, then add to campaign.'); return; }
+  toast(`📋 ${checked.length} leads added`,`Leads queued for "Web Design Outreach — Europe" campaign.`);
+}
+
+// ════════════════════════════════════════════════════════════════
+// CAMPAIGNS
+// ════════════════════════════════════════════════════════════════
+
+function initCampaigns(){
+  const list=document.getElementById('campaigns-list');
+  const camps=Services.CampaignService.getAll();
+  list.innerHTML=camps.map(c=>`
+    <div class="camp-card" onclick="openCampaign('${c.id}')">
+      <div class="camp-icon" style="background:${c.color}18;font-size:18px">${c.emoji}</div>
+      <div class="camp-info">
+        <div class="camp-name">${c.name}</div>
+        <div class="camp-meta">${c.contacts.toLocaleString()} contacts · ${c.steps}-step sequence · ${c.lastActivity}</div>
+        <div class="prog" style="margin-top:6px;max-width:220px"><div class="prog-fill" style="width:${c.total?Math.round(c.sent/c.total*100):0}%;background:${c.color}"></div></div>
+      </div>
+      <div class="camp-stats">
+        <div><div class="cs-val" style="font-family:var(--font-mono)">${c.sent.toLocaleString()}</div><div class="cs-label">Sent</div></div>
+        <div><div class="cs-val" style="font-family:var(--font-mono);color:var(--accent2)">${c.openRate}%</div><div class="cs-label">Open</div></div>
+        <div><div class="cs-val" style="font-family:var(--font-mono);color:var(--green)">${c.replyRate}%</div><div class="cs-label">Reply</div></div>
+        <div><div class="cs-val" style="font-family:var(--font-mono);color:var(--red)">${c.bounceRate}%</div><div class="cs-label">Bounce</div></div>
+      </div>
+      <span class="badge ${c.status==='active'?'badge-green':c.status==='paused'?'badge-amber':c.status==='draft'?'badge-gray':'badge-blue'}" style="flex-shrink:0">${c.status}</span>
+      <button class="btn ${c.status==='active'?'btn-ghost':'btn-primary'}" style="flex-shrink:0;font-size:11px" onclick="event.stopPropagation();toggleCampaign('${c.id}',this)">
+        ${c.status==='active'?'Pause':'Launch'}
+      </button>
+    </div>`).join('');
+}
+
+function openCampaign(id){
+  const c=Services.CampaignService.getAll().find(x=>x.id===id);
+  toast(`📊 ${c.name}`,`Sent: ${c.sent.toLocaleString()} · Open: ${c.openRate}% · Reply: ${c.replyRate}%`);
+}
+
+async function toggleCampaign(id,btn){
+  btn.textContent='…';
+  const c=await Services.CampaignService.launch(id);
+  initCampaigns();
+  toast(c.status==='active'?'▶️ Campaign Launched':'⏸️ Campaign Paused',c.name);
+}
+
+function newCampaignFlow(){
+  toast('🏗️ Campaign Builder','New campaign wizard launching…');
+}
+
+// ════════════════════════════════════════════════════════════════
+// AI COMPOSE
+// ════════════════════════════════════════════════════════════════
+
+async function generateEmail(){
+  const bodyEl=document.getElementById('email-body');
+  const statusEl=document.getElementById('email-status');
+  const subjEl=document.getElementById('email-subject');
+  statusEl.textContent='Generating personalised email…';
+  bodyEl.innerHTML='<span class="cursor-blink"></span>';
+
+  const params={
+    business:document.getElementById('c-biz').value,
+    location:document.getElementById('c-loc').value,
+    service:document.getElementById('c-service').value,
+    tone:document.querySelector('.tone-opt.sel .tone-lbl')?.textContent||'Friendly',
+    language:document.getElementById('c-lang').value,
+    category:'restaurants',
+  };
+
+  const result=await Services.AIService.generate(params);
+  subjEl.textContent=result.subject;
+
+  // Typewriter effect
+  bodyEl.textContent='';
+  let i=0;
+  const txt=result.body;
+  const interval=setInterval(()=>{
+    if(i>=txt.length){ clearInterval(interval); statusEl.textContent='Personalised using business intelligence'; return; }
+    bodyEl.textContent=txt.slice(0,++i);
+  },10);
+
+  // Deduct credits
+  await Services.CreditsService.deduct(3,'AI Email Generated',`Compose: ${params.business}`);
+  updateCreditsWidget();
+}
+
+function selectTone(el){
+  document.querySelectorAll('.tone-opt').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ════════════════════════════════════════════════════════════════
+// INBOX
+// ════════════════════════════════════════════════════════════════
+
+function initInbox(){
+  const msgs=Services.InboxService.getAll();
+  const list=document.getElementById('inbox-list-items');
+  list.innerHTML=msgs.map(m=>`
+    <div class="inbox-item ${m.id===msgs[0].id?'active':''}" onclick="selectInboxMsg('${m.id}',this)">
+      <div class="inbox-from">
+        <span>${m.from}</span>
+        <span class="inbox-time">${m.time}</span>
+      </div>
+      <div class="inbox-biz">${m.biz}</div>
+      <div class="inbox-prev">${m.body.slice(0,60)}…</div>
+      ${m.unread?'<div class="unread-pill"></div>':''}
+    </div>`).join('');
+
+  // Connected inboxes tags
+  document.getElementById('inbox-tags').innerHTML=['hello@agency.com','us@agency.com','uk@agency.com'].map(e=>`
+    <span class="inbox-tag"><span class="dot"></span>${e}</span>`).join('');
+
+  // Settings list
+  document.getElementById('inbox-settings-list').innerHTML=['hello@agency.com (Resend)','us@agency.com (Gmail OAuth)','uk@agency.com (SMTP)'].map(e=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span style="color:var(--text2)">${e}</span>
+      <div style="display:flex;gap:6px">
+        <span class="badge badge-green">Connected</span>
+        <button class="btn btn-ghost" style="font-size:10px;padding:3px 8px" onclick="toast('⚙️ Inbox Settings','Configure sending limits, warmup, and DKIM.')">Edit</button>
+      </div>
+    </div>`).join('');
+
+  selectInboxMsg(msgs[0].id, document.querySelector('.inbox-item'));
+}
+
+function selectInboxMsg(id, el){
+  document.querySelectorAll('.inbox-item').forEach(i=>i.classList.remove('active'));
+  el?.classList.add('active');
+  const msg=Services.InboxService.getAll().find(m=>m.id===id);
+  if(!msg) return;
+  App.selectedInboxMsg=msg;
+  document.getElementById('inbox-detail').innerHTML=`
+    <div class="inbox-detail-top">
+      <div class="inbox-detail-from">${msg.from}</div>
+      <div class="inbox-detail-meta">
+        <span>${msg.email}</span>
+        <span>·</span>
+        <span>${msg.biz}</span>
+        <span>·</span>
+        <span>${msg.time}</span>
+        <span>·</span>
+        <span>Campaign: ${msg.campaign}</span>
+      </div>
+    </div>
+    <div class="inbox-body">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:6px">
+        <span class="badge badge-blue">Inbound</span>
+        ${msg.replied?'<span class="badge badge-green">Replied</span>':'<span class="badge badge-amber">Awaiting reply</span>'}
+      </div>
+      <div class="email-bubble">${msg.body}</div>
+    </div>
+    <div class="inbox-reply-area">
+      <textarea class="reply-ta" placeholder="Write your reply… or click AI Reply for a suggested response" id="reply-area"></textarea>
+      <div class="reply-actions">
+        <button class="btn btn-primary" style="font-size:11px" onclick="sendReply('${id}')">Send Reply</button>
+        <button class="btn btn-ghost" style="font-size:11px" onclick="aiReply('${id}')">✨ AI Reply · 1 credit</button>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-ghost" style="font-size:11px" onclick="toast('📋 Lead info','Opening ${msg.biz} lead card…')">View Lead</button>
+          <button class="btn btn-ghost" style="font-size:11px" onclick="toast('➕ Added to CRM','${msg.biz} marked as opportunity.')">Mark Opportunity</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function sendReply(id){
+  const ta=document.getElementById('reply-area');
+  if(!ta?.value.trim()){ toast('⚠️ Empty reply','Write something before sending.'); return; }
+  toast('✈️ Reply Sent',`Your message was delivered successfully.`);
+  ta.value='';
+}
+
+async function aiReply(id){
+  const msg=Services.InboxService.getAll().find(m=>m.id===id);
+  const ta=document.getElementById('reply-area');
+  if(!ta) return;
+  ta.value='Drafting AI reply…';
+  await delay(1200);
+  ta.value=`Hi ${msg.from.split(' ')[0]},\n\nThank you for your reply! I'd be happy to share some examples of my previous work.\n\nI'll send over a portfolio link along with a custom mockup for ${msg.biz} — you'll be able to see exactly what your site could look like before committing to anything.\n\nWould tomorrow or Thursday work for a quick 10-minute call?\n\nBest,\n[Your Name]`;
+  Services.CreditsService.deduct(1,'AI Reply Generated',msg.biz);
+  updateCreditsWidget();
+  toast('✨ AI Reply Ready','1 credit used. Review and send when ready.');
+}
+
+// ════════════════════════════════════════════════════════════════
+// ANALYTICS
+// ════════════════════════════════════════════════════════════════
+
+function initAnalytics(){
+  // Funnel
+  const funnel=Services.AnalyticsService.getFunnel();
+  document.getElementById('funnel-rows').innerHTML=funnel.map(f=>`
+    <div class="funnel-row">
+      <div class="fl">${f.label}</div>
+      <div class="fb"><div class="fb-fill" style="width:${f.pct}%;background:${f.color}"></div></div>
+      <div class="fp" style="color:${f.color}">${f.pct>=10?f.pct+'%':f.pct+'%'}</div>
+    </div>`).join('');
+
+  // Categories
+  const cats=Services.AnalyticsService.getCategories();
+  document.getElementById('category-rows').innerHTML=cats.map(c=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg3);border-radius:var(--r);margin-bottom:5px;border:1px solid var(--border)">
+      <span style="font-size:12px;color:var(--text2)">${c.cat}</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--text3)">${c.reply} reply</span>
+        <span class="badge ${c.score==='hot'?'badge-green':c.score==='warm'?'badge-amber':'badge-gray'}">${c.score.toUpperCase()}</span>
+      </div>
+    </div>`).join('');
+
+  // Heatmap
+  const data=Services.AnalyticsService.getHeatmap();
+  const days=['M','T','W','T','F','S','S'];
+  const hm=document.getElementById('heatmap');
+  hm.innerHTML=days.map((d,di)=>`
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <div style="font-size:8px;color:var(--text3);text-align:center;margin-bottom:2px">${d}</div>
+      ${data[di].map(v=>`<div style="width:${Math.floor((hm.parentElement?.offsetWidth||500)/16)}px;height:10px;border-radius:2px;background:${v<0.2?'var(--bg4)':v<0.4?'#1a2a5e':v<0.6?'#2a40a0':v<0.8?'#3355cc':'var(--accent)'}"></div>`).join('')}
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// CREDITS
+// ════════════════════════════════════════════════════════════════
+
+function initCredits(){
+  // Usage table
+  const actions=Services.CreditsService.getActions();
+  document.getElementById('credit-usage-rows').innerHTML=actions.map(a=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px">
+      <span style="color:var(--text2)">${a.action}</span>
+      <span class="badge badge-${a.color}">${a.cost} credit${a.cost>1?'s':''}</span>
+    </div>`).join('');
+
+  // Plans
+  document.getElementById('plan-cards').innerHTML=PLANS.map(p=>`
+    <div class="plan-card${p.recommended?' recommended':''}">
+      ${p.recommended?'<div class="plan-badge">Current Plan</div>':''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">${p.price}<small>${p.per}</small></div>
+      ${p.features.map(f=>`
+        <div class="plan-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          ${f}
+        </div>`).join('')}
+      <button class="btn ${p.recommended?'btn-ghost':'btn-primary'}" style="width:100%;justify-content:center;margin-top:12px" onclick="toast('${p.recommended?'✅ Current plan':'⬆️ Upgrading'}','${p.recommended?`You are on the ${p.name} plan.`:`Redirecting to ${p.name} checkout…`}')">
+        ${p.recommended?'Current Plan':`Upgrade to ${p.name}`}
+      </button>
+    </div>`).join('');
+
+  // History
+  renderCreditHistory();
+}
+
+function renderCreditHistory(){
+  const hist=Services.CreditsService.getHistory();
+  let running=Services.CreditsService.getBalance();
+  document.getElementById('credit-history').innerHTML=hist.map((h,i)=>{
+    const bal=running;
+    if(i>0) running+=hist[i].amount<0?-hist[i].amount:0;
+    return `<tr>
+      <td style="font-size:11px;color:var(--text3)">${h.date}</td>
+      <td style="font-size:12px">${h.action}</td>
+      <td style="font-family:var(--font-mono);font-size:12px;color:${h.amount<0?'var(--red)':'var(--green)'};font-weight:500">${h.amount>0?'+':''}${h.amount}</td>
+      <td style="font-family:var(--font-mono);font-size:12px;color:var(--text2)">${(bal).toLocaleString()}</td>
+      <td style="font-size:11px;color:var(--text3)">${h.ref}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('cr-balance').textContent=Services.CreditsService.getBalance().toLocaleString();
+}
+
+async function buyCredits(amount){
+  toast(`💳 Checkout`,`Adding ${amount} credits. Redirecting to payment…`);
+  await delay(800);
+  await Services.CreditsService.add(amount);
+  updateCreditsWidget();
+  if(App.currentPage==='credits') renderCreditHistory();
+}
+
+function updateCreditsWidget(){
+  const bal=Services.CreditsService.getBalance();
+  document.getElementById('sw-credits').textContent=bal.toLocaleString();
+  document.getElementById('sw-fill').style.width=(bal/10000*100)+'%';
+  if(App.currentPage==='credits'){
+    document.getElementById('cr-balance').textContent=bal.toLocaleString();
+    renderCreditHistory();
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════════════════════
+
+function initSettings(){
+  // API keys
+  document.getElementById('api-key-rows').innerHTML=API_KEYS.map(k=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div>
+          <div style="font-size:12px;font-weight:500;color:var(--text)">${k.provider}</div>
+          <div style="font-size:10px;color:var(--text3)">${k.desc}</div>
+        </div>
+        <span class="badge ${k.status==='free'?'badge-green':k.status==='connected'?'badge-green':'badge-gray'}">${k.status==='mock'?'Mock Mode':k.status==='free'?'Free / No Key':'Connected'}</span>
+      </div>
+      <input class="form-input" value="${k.key}" placeholder="${k.placeholder}" style="font-family:var(--font-mono);font-size:11px" oninput="toast('🔑 Key Updated','Save settings to apply.')"/>
+    </div>`).join('');
+
+  // AI toggles
+  document.getElementById('ai-toggles').innerHTML=AI_TOGGLES.map(t=>`
+    <div class="toggle-row">
+      <div><div class="tl">${t.label}</div><div class="td-desc">${t.desc}</div></div>
+      <div class="toggle${t.on?' on':''}" onclick="this.classList.toggle('on');toast('✅ Setting updated','Preference saved.')"></div>
+    </div>`).join('');
+
+  // Notif toggles
+  document.getElementById('notif-toggles').innerHTML=NOTIF_TOGGLES.map(t=>`
+    <div class="toggle-row">
+      <div><div class="tl">${t.label}</div><div class="td-desc">${t.desc}</div></div>
+      <div class="toggle${t.on?' on':''}" onclick="this.classList.toggle('on')"></div>
+    </div>`).join('');
+
+  // Team
+  document.getElementById('team-rows').innerHTML=TEAM_MEMBERS.map(m=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="width:28px;height:28px;border-radius:7px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text2)">${m.avatar}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:500">${m.name}</div>
+        <div style="font-size:10px;color:var(--text3)">${m.email}</div>
+      </div>
+      <span class="badge ${m.role==='Owner'?'badge-blue':m.role==='Admin'?'badge-purple':'badge-gray'}">${m.role}</span>
+      <span class="badge ${m.active?'badge-green':'badge-amber'}">${m.active?'Active':'Invited'}</span>
+    </div>`).join('');
+}
+
+function switchSettings(el, sectionId){
+  document.querySelectorAll('.sn-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('[id^="set-"]').forEach(s=>s.style.display='none');
+  document.getElementById(sectionId).style.display='block';
+}
+
+// ════════════════════════════════════════════════════════════════
+// INITIALISE APP
+// ════════════════════════════════════════════════════════════════
+
+function handleTopCTA(){
+  PAGE_META[App.currentPage]?.ctaFn?.();
+}
+
+function init(){
+  initDashboard();
+  initCampaigns();
+  initInbox();
+  initAnalytics();
+  initCredits();
+  initSettings();
+  // Auto-load initial lead results
+  runLeadSearch();
+}
+
+// Start
+init();
+</script>
+</body>
+</html>
